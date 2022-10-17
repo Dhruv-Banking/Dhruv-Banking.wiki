@@ -45,3 +45,7 @@ class UserClass {
 ```
 as you can see, there is a `constructor` method which we can use to actually make an obj with values, and another function which returns the data as a nice readable JSON
 
+## Base URL
+https://dhruv-banking.vercel.app/
+
+other API endpoints will follow the format of {base_url}/{endpoint}
