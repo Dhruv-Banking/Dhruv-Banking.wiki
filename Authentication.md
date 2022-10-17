@@ -1,1 +1,3 @@
-# :moyai:
+# Token Authentication
+
+## TOKEN Endpoint
