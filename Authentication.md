@@ -60,6 +60,8 @@ Is the username is incorrect, the endpoint returns an error:
 
 ## If the password is incorrect
 
+Is the password is incorrect, the endpoint returns an error
+
 ```json
 {
     "detail": "Incorrect password"
