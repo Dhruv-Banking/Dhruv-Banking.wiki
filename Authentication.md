@@ -4,8 +4,7 @@
 
 This endpoint is to get a token for all other endpoints. 
 
-Here is an example of a user that already exists:
-
+Here is an example of a user that already exists, and to get a toke make a request with JSON and this format:
 
 ```json
 {
@@ -46,5 +45,23 @@ Here is an example of what the token holds:
   "password": "$2b$12$Sqp6QCwo68OdVbs/i22J4OCjJCNczfx9MC6oBLJGWC9joKcLg/ch.",
   "iat": 1665996566,
   "exp": 1666082966
+}
+```
+
+## If the username is incorrect
+
+Is the username is incorrect, the endpoint returns an error:
+
+```json
+{
+    "detail": "User does not exist."
+}
+```
+
+## If the password is incorrect
+
+```json
+{
+    "detail": "Incorrect password"
 }
 ```
