@@ -69,4 +69,4 @@ curl --location --request GET 'https://dhruv-banking.vercel.app/getAllUsers' \
 --header 'Authorization: Bearer <INSERT TOKEN>'
 ```
 
-<br>
+<hr>
