@@ -51,3 +51,56 @@ as you can see, there is a `constructor` method which we can use to actually mak
 https://dhruv-banking.vercel.app/
 
 other API endpoints will follow the format of {base_url}/{endpoint}
+
+## Folder Structure
+```C
+.
+├── BaseClass
+│   └── UserClass.js
+├── README.md
+├── database
+│   └── pool.js
+├── html
+│   ├── resetHtml.js
+│   ├── verifyHtml.js
+│   └── welcomeHtml.js
+├── images
+│   ├── Dhruv BankingLongggggggggg.png
+│   ├── DhruvBanking.png
+│   └── Dir__Tree.png
+├── index.js
+├── middleware
+│   ├── auth
+│   │   ├── auth.js
+│   │   └── login.js
+│   ├── flag-ip-address
+│   │   └── flagIpAddress.js
+│   └── roles
+│       ├── authToken.js
+│       ├── postUserToken.js
+│       ├── resetPasswordMiddleware.js
+│       └── roleData.js
+├── package-lock.json
+├── package.json
+├── routes
+│   ├── Delete
+│   │   └── deleteUser.js
+│   ├── DhruvEndpoints
+│   │   └── sqlEndpoint.js
+│   ├── Get
+│   │   ├── getAllUsers.js
+│   │   └── specificUser.js
+│   ├── Post
+│   │   ├── postUser.js
+│   │   ├── userLoginAuth.js
+│   │   └── verifyEmail.js
+│   └── Put
+│       ├── TransferMoney
+│       │   ├── checkingsToSavings.js
+│       │   ├── savingsToCheckings.js
+│       │   └── toAnotherUser.js
+│       ├── resetPassword.js
+│       ├── resetPasswordEmail.js
+│       └── updateUser.js
+└── vercel.json
+```
