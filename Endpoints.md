@@ -2,7 +2,7 @@
 
 These are all the endpoints for the API
 
-> Please note, all requests will be showed in CURL
+> Please note, all requests will be showed in cURL
 
 ## GET -/ Get users
 
@@ -30,3 +30,43 @@ example request:
 curl --location --request GET 'https://dhruv-banking.vercel.app/' \
 --header 'Authorization: Bearer <INSERT TOKEN>'
 ```
+
+<br>
+
+### Get All Users `/getAllUsers`
+
+This endpoint is to get all the users from the database, if the token is Right, and you have the role `ADMIN`, `DHRUV`, or `GOD`
+
+```json
+[
+    {
+        "uuid": "ec1d7734-cdd7-4f5f-b42d-e6a1a4ae05f4",
+        "username": "Rick__Astley",
+        "firstname": "Rick",
+        "lastname": "Astley",
+        "email": "RickAstley@rickastley.rick",
+        "password": "$2b$12$Sqp6QCwo68OdVbs/i22J4OCjJCNczfx9MC6oBLJGWC9joKcLg/ch.",
+        "savings": 0,
+        "checkings": 0,
+        "role": "BASIC"
+    },
+    ...
+]
+```
+
+If you don't have the right role, you will get this response:
+
+```json
+{
+    "detail": "You don't have the right role"
+}
+```
+
+example request:
+
+```
+curl --location --request GET 'https://dhruv-banking.vercel.app/getAllUsers' \
+--header 'Authorization: Bearer <INSERT TOKEN>'
+```
+
+<br>
