@@ -111,3 +111,37 @@ curl --location --request GET 'https://dhruv-banking.vercel.app/specificUser?use
 <hr />
 
 ## DELETE -/ Delete user
+
+### Login a user  `/authUserLogin`
+
+This endpoint is to auth a user login, it takes a username and a password in the request body as JSON format
+
+If the username does not exist you will get this error:
+
+```json
+{
+    "detail": "User does not exist."
+}
+```
+
+If the password is incorrect, you will get this error:
+
+```json
+{
+    "detail": "Failure"
+}
+```
+
+example request:
+
+```
+curl --location --request POST 'http://localhost:3000/authUserLogin' \
+--header 'Authorization: Bearer <INSERT TOKEN>' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "username": "{USERNAME}",
+    "password": "{PASSWORD}"
+}'
+```
+
+<br />
