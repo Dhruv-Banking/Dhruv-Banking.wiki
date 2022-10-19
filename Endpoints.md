@@ -135,7 +135,7 @@ If the password is incorrect, you will get this error:
 example request:
 
 ```
-curl --location --request POST 'http://localhost:3000/authUserLogin' \
+curl --location --request POST 'https://dhruv-banking.vercel.app/authUserLogin' \
 --header 'Authorization: Bearer <INSERT TOKEN>' \
 --header 'Content-Type: application/json' \
 --data-raw '{
