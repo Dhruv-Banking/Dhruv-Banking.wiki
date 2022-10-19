@@ -73,7 +73,18 @@ curl --location --request GET 'https://dhruv-banking.vercel.app/getAllUsers' \
 
 ### Get Specific User `/specificUser?username={username}`
 
-Since no 2 users can have the same name, this is a very efficent way of getting the user data, is the token matchea
+Since no 2 users can have the same name, this is a very efficent way of getting the user data
+
+If the role is not `DHRUV`, `GOD`, `ADMIN`, or `BASIC`, then you will get the error of: 
+```
+{ 
+    detail: "You don't have the right role" 
+}
+```
+
+and if the `BASIC` role of the token does not match the username you are trying to access, then it will also return an error
+
+Here is the result from the request if a successful request has been made
 
 ```json
 [
@@ -83,28 +94,20 @@ Since no 2 users can have the same name, this is a very efficent way of getting 
         "firstname": "Rick",
         "lastname": "Astley",
         "email": "RickAstley@rickastley.rick",
-        "password": "$2b$12$Sqp6QCwo68OdVbs/i22J4OCjJCNczfx9MC6oBLJGWC9joKcLg/ch.",
         "savings": 0,
         "checkings": 0,
         "role": "BASIC"
-    },
-    ...
+    }
 ]
-```
-
-If you don't have the right role, you will get this response:
-
-```json
-{
-    "detail": "You don't have the right role"
-}
 ```
 
 example request:
 
 ```
-curl --location --request GET 'https://dhruv-banking.vercel.app/getAllUsers' \
+curl --location --request GET 'https://dhruv-banking.vercel.app/specificUser?username={USERNAME}' \
 --header 'Authorization: Bearer <INSERT TOKEN>'
 ```
 
 <hr />
+
+## DELETE -/ Delete user
