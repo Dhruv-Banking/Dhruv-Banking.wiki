@@ -65,20 +65,20 @@ other API endpoints will follow the format of {base_url}/{endpoint}
 
 ## Folder Structure
 ```C
-.
-├── BaseClass
-│   └── UserClass.js
-├── README.md
+├── core
+│   ├── baseclass
+│   │   └── UserClass.js
+│   ├── errors
+│   ├── html
+│   │   ├── resetHtml.js
+│   │   ├── verifyHtml.js
+│   │   └── welcomeHtml.js
+│   └── images
+│       ├── Dhruv BankingLongggggggggg.png
+│       ├── DhruvBanking.png
+│       └── Dir__Tree.png
 ├── database
 │   └── pool.js
-├── html
-│   ├── resetHtml.js
-│   ├── verifyHtml.js
-│   └── welcomeHtml.js
-├── images
-│   ├── Dhruv BankingLongggggggggg.png
-│   ├── DhruvBanking.png
-│   └── Dir__Tree.png
 ├── index.js
 ├── middleware
 │   ├── auth
@@ -91,27 +91,24 @@ other API endpoints will follow the format of {base_url}/{endpoint}
 │       ├── postUserToken.js
 │       ├── resetPasswordMiddleware.js
 │       └── roleData.js
-├── package-lock.json
-├── package.json
-├── routes
-│   ├── Delete
-│   │   └── deleteUser.js
-│   ├── DhruvEndpoints
-│   │   └── sqlEndpoint.js
-│   ├── Get
-│   │   ├── getAllUsers.js
-│   │   └── specificUser.js
-│   ├── Post
-│   │   ├── postUser.js
-│   │   ├── userLoginAuth.js
-│   │   └── verifyEmail.js
-│   └── Put
-│       ├── TransferMoney
-│       │   ├── checkingsToSavings.js
-│       │   ├── savingsToCheckings.js
-│       │   └── toAnotherUser.js
-│       ├── resetPassword.js
-│       ├── resetPasswordEmail.js
-│       └── updateUser.js
-└── vercel.json
+└── routes
+    ├── Delete
+    │   └── deleteUser.js
+    ├── DhruvEndpoints
+    │   └── sqlEndpoint.js
+    ├── Get
+    │   ├── getAllUsers.js
+    │   └── specificUser.js
+    ├── Post
+    │   ├── postUser.js
+    │   ├── userLoginAuth.js
+    │   └── verifyEmail.js
+    └── Put
+        ├── resetPasswordEmail.js
+        ├── resetPassword.js
+        ├── TransferMoney
+        │   ├── checkingsToSavings.js
+        │   ├── savingsToCheckings.js
+        │   └── toAnotherUser.js
+        └── updateUser.js
 ```
