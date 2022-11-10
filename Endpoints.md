@@ -110,7 +110,7 @@ curl --location --request GET 'https://dhruv-banking.vercel.app/specificUser?use
 
 <hr />
 
-## POST -/ Delete user
+## POST -/ Post users && Authentication 
 
 ### Login a user  `/authUserLogin`
 
@@ -193,3 +193,68 @@ example request:
 curl --location --request POST 'https://dhruv-banking.vercel.app/postUser' \
 --header 'Authorization: Bearer <INSERT TOKEN>'
 ```
+
+<hr />
+
+## DELETE -/ Delete Users 
+
+### Login a user  `/deleteUser?username={USERNAME}`
+
+This is the endpoint to delete a user from the database
+
+Here is a request body example:
+
+```json
+{
+    "password": "e"
+}
+```
+
+and it requires the token to have the same username as the person you are trying to delete, which makes it even more secure.
+
+You can get a range of errors, from the password being incorrect, and to the user not even existing
+
+example request:
+
+```
+curl --location --request DELETE 'https://dhruv-banking.vercel.app/deleteUser?username=kjh' \
+--header 'Authorization: Bearer <INSERT TOKEN>' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "password": "{PASSWORD}"
+}'
+```
+
+<hr />
+
+## PUT -/ Transfer Money && Update users 
+
+### Transfer Money  `/checkingsToSavings?username={USERNAME}` && `savingsToCheckings?username={USERNAME}`
+
+This endpoint is to transfer money, but they are both relatively the same, so both the endpoints have the same request body, but they just do the inverse of eachother
+
+Example request body:
+
+```
+{
+    "amount": 0,
+    "password": "{PASSWORD FOR USER}"
+}
+```
+
+the request body takes 2 parameters, the amount (Has to be in int, or else error) and the password for the user sending money
+
+You can also get a range of errors here, incorrect password, insufficient funds, trying to send negative money and so on.
+
+example requests:
+```
+curl --location --request PUT 'http://localhost:3000/{checkingsToSavings OR savingsToChekcings}?username=dRayat' \
+--header 'Authorization: Bearer <INSERT TOKEN>' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "amount": 0,
+    "password": "{PASSWORD}"
+}'
+```
+
+### Transfer Money to Another User  `/transferToAnotherUser?userFrom={USERNAME}`
