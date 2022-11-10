@@ -2,6 +2,6 @@
 
 ### Info
 
-[Introduction](https://github.com/Dhruv-Banking/Dhruv-Banking/wiki/Introduction)
-[Authentication](https://github.com/Dhruv-Banking/Dhruv-Banking/wiki/Authentication)
-[Endpoints](https://github.com/Dhruv-Banking/Dhruv-Banking/wiki/Endpoints)
+- [Introduction](https://github.com/Dhruv-Banking/Dhruv-Banking/wiki/Introduction)
+- [Authentication](https://github.com/Dhruv-Banking/Dhruv-Banking/wiki/Authentication)
+- [Endpoints](https://github.com/Dhruv-Banking/Dhruv-Banking/wiki/Endpoints)
