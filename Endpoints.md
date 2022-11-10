@@ -110,7 +110,7 @@ curl --location --request GET 'https://dhruv-banking.vercel.app/specificUser?use
 
 <hr />
 
-## DELETE -/ Delete user
+## POST -/ Delete user
 
 ### Login a user  `/authUserLogin`
 
@@ -145,3 +145,51 @@ curl --location --request POST 'https://dhruv-banking.vercel.app/authUserLogin' 
 ```
 
 <br />
+
+### Create users `/authUserLogin`
+
+This endpoint is to send a verification email to a user who just signed up, with a token which holds all their data and is encrypted :0
+
+Request Body:
+```json
+{
+    "username": "RickAstley",
+    "firstname": "Rick",
+    "lastname": "Astley",
+    "email": "ILoveRickAstley@rick.com",
+    "password": "ILoveRickAstleyNoHomo"
+}
+```
+
+is the email did not send, or does not exist, it will return the error of:
+```json
+{ 
+    detail: "Error sending email. Please try again later." 
+}
+```
+
+example request:
+```
+curl --location --request POST 'https://dhruv-banking.vercel.app/verifyUserEmail' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "username": "{USERNAME}",
+    "firstname": "{FISRTNAME}",
+    "lastname": "{LASTNAME}",
+    "email": "{EMAIL}",
+    "password": "{PASSWORD}"
+}'
+```
+
+<br />
+
+### Creates a record of User `/postUser`
+
+This endpoint takes the token given from the `/verifyUserEmail` endpoint as the bearer token, and gets the data necessary from that token, and that token as a special role of `VERIFY` so no other tokens can possibly work. gg ez hackers imagine I am too good at code. it has no request body, and just takes the token.
+
+example request:
+
+```
+curl --location --request POST 'https://dhruv-banking.vercel.app/postUser' \
+--header 'Authorization: Bearer <INSERT TOKEN>'
+```
