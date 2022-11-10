@@ -248,7 +248,7 @@ You can also get a range of errors here, incorrect password, insufficient funds,
 
 example requests:
 ```
-curl --location --request PUT 'http://localhost:3000/{checkingsToSavings OR savingsToChekcings}?username=dRayat' \
+curl --location --request PUT 'https://dhruv-banking.vercel.app/{checkingsToSavings OR savingsToChekcings}?username=dRayat' \
 --header 'Authorization: Bearer <INSERT TOKEN>' \
 --header 'Content-Type: application/json' \
 --data-raw '{
@@ -257,4 +257,98 @@ curl --location --request PUT 'http://localhost:3000/{checkingsToSavings OR savi
 }'
 ```
 
+<br />
+
 ### Transfer Money to Another User  `/transferToAnotherUser?userFrom={USERNAME}`
+
+This endpoint is to send money from one user to another, it takes the userfrom as a request query, and the rest of the values in the request body
+
+Example request body:
+```
+{
+    "userTo": "Rick__Astley",
+    "amount": 69420,
+    "password": "OMGAstleySoHotNoHomo"
+}
+```
+
+Here you can also get errors, such as insufficient funds, the sender does not exist, or the receiver does not exist
+
+example request:
+
+```
+curl --location --request PUT 'https://dhruv-banking.vercel.app/transferToAnotherUser?userFrom=dRayat' \
+--header 'Authorization: Bearer <INSERT TOKEN>' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "userTo": "Rick__Astley",
+    "amount": 96420,
+    "password": "OMGAstleySoHotNoHomo"
+}'
+```
+
+<br />
+
+### Update user `/updateUser?username={USERNAME}`
+
+This endpoint is to update users from the database, e.g username, name, email etc.
+
+item ranges from username, firstname, lastname, email, and password
+
+Example request body:
+
+```
+{
+    "changeRecord": "{ITEM}",
+    "changeTo": "{change record to}"
+}
+```
+
+if the item is empty you get an error, and so on
+
+example request:
+
+```
+curl --location --request PUT 'https://dhruv-banking.vercel.app/updateUser?username=dRayat' \
+--header 'Authorization: Bearer <INSERT TOKEN>' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "changeRecord": "{ITEM}",
+    "changeTo": "{CHANGE TO}"
+}'
+```
+
+<br />
+
+### Reset password Email `/updateUser?username={USERNAME}`
+
+This is the endpoint to reset a users email, it sends an email to their current email with a reset link as well as a token with the role of `RESET` :exploding_head: I know, so secure, it does not have a request body rather it has a username query parameter and gets their email, and sends an email to them
+
+Example request:
+```
+curl --location --request PUT 'https://dhruv-banking.vercel.app/resetPasswordEmail?username=dRayat'
+```
+
+<br />
+
+### Reset password `/resetPassword`
+
+This endpoint a token with the username of the user who send the reset request, and does take a request body with the newPassword
+
+Example request body:
+
+```json
+{
+    "newPassword": "HowIsRickAstleySoHotNoHomo"
+}
+```
+
+example request:
+```
+curl --location --request PUT 'https://dhruv-banking.vercel.app/resetPassword' \
+--header 'Authorization: Bearer <INSERT TOKEN>' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "newPassword": "HowIsRickAstleySoHotNoHomo"
+}'
+```
