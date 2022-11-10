@@ -7,7 +7,7 @@ I chose this because my Web App is written 2 programming languages that are used
 Evidence of relevent implications also is my strong OOP code, with classes, and polymorphism for the custom errors and user classes.
 
 e.g, when making tokens, I store the user class in a user object, with can be used asynchronously to make multiple instances of the class:
-```
+```js
 // User class
 class UserToken {
   constructor(name, role, password) {
