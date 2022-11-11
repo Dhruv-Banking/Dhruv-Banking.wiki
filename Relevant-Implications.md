@@ -1,6 +1,6 @@
 # Relevant Implications
 
-For this project I chose the implication of Future proofing
+For this project I chose the implication of `Future proofing` and `Privacy`
 
 I chose this because my Web App is written 2 programming languages that are used a lot in newer projects, for example, my Dhruv Banking API is written in JS with the Express.js framework, Express is very popular and is used a lot in high level API's because of it's developer experiance and how easy it is to write. I also wrote the Dhruv Banking website in Python, with the flask framework.
 
